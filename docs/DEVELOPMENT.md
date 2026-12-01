@@ -39,12 +39,14 @@ Verifique os padrões de código:
 
 ```bash
 npm run lint
+npm test
 ```
 
 Gere a versão de produção:
 
 ```bash
 npm run build
+node scripts/check-build.cjs
 ```
 
 Os arquivos compilados são gerados no diretório `dist/`.
@@ -71,14 +73,18 @@ package.json
 
 ## Integração contínua
 
-O workflow `.github/workflows/validate.yml` instala as dependências com `npm ci` e executa lint e build em pull requests e em pushes para a branch `main`.
+O workflow `.github/workflows/validate.yml` instala as dependências com `npm ci` e executa lint, testes de contrato, build, verificação dos assets e auditoria de dependências de produção em pull requests e pushes para `main`.
 
 ## Publicação
 
-A integração atual com Vercel gera previews para pull requests. O domínio e as regras de publicação em produção devem ser confirmados nas configurações do projeto Vercel.
+Os previews devem seguir a política em [VERCEL-DEPLOYMENT-POLICY.md](VERCEL-DEPLOYMENT-POLICY.md). O domínio e as regras de publicação em produção devem ser confirmados nas configurações do projeto Vercel.
 
 ## Privacidade e segurança
 
 Este projeto é exclusivamente institucional. Não coloque aqui dados clínicos, documentos de pacientes, credenciais ou informações pessoais sensíveis.
 
 Uma futura plataforma clínica deve ser separada do site público e projetada com autenticação, controle de acesso, armazenamento seguro, política de retenção e avaliação de conformidade com a LGPD e as normas profissionais aplicáveis.
+
+## Validação responsiva
+
+Além dos testes de contrato, confira no navegador as larguras de 320, 375 e 768 px e zoom de 400% em uma janela de 1280 px. Verifique ausência de rolagem horizontal, navegação por teclado, links de contato e leitura do título em ambos os temas. Os testes de código não substituem essa inspeção visual.
